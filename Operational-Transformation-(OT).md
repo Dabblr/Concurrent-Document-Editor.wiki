@@ -1,6 +1,6 @@
 ## Challenges
 ### A Bug!
-Issue #5 presents an issue we've found with our initial use of Operational Transformation. Working ideas for solving this problem include:
+Issue [#5](https://github.com/Dabblr/Concurrent-Document-Editor/issues/5) presents an issue we've found with our initial use of Operational Transformation. Working ideas for solving this problem include:
 
 * Adapting OT to mitigate the undesirable behaviour
   * Use Operation Composition to merge multiple discrete operations into one
