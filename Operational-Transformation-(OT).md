@@ -26,16 +26,13 @@ The sequence of changes that are then provided to the server could be:
 ```
 [ { delete "h" @ 0}, {insert "H" @ 0}, {delete "w" @ 6}, {insert "W" @ 6} ]
 ```
-However, it really depends on how the user did it themselves, and that's the *key point*: for the sake of simplicity, in the early stages of the project, we plan on sending **all edits** made by the user **in chronological order**.
+Two main approaches for calculating the list of changes are:
+* ~Listen to user input via keyboard events~ -- this does not port well between platforms
+* Computing the **Levenshtein Distance**: minimum number of changes to change document A to document B
+  * The distance can be calculated by construction, so getting the actual editions can be done by tweaking that implementation
 
 ### Optimizations
-As discussed above, redundant operations would be sent to the server too: for example, a user might make a typo only to delete it right away. This would still generate an insertion followed by a corresponding deletion, which we'd send to the server. Ideally, of course, we'd detect and remove these redundancies.
-
-In addition to removing unnecessary operations, we could **combine** operations. This is obvious in certain simple cases, like when two insertions occur back-to-back: we can merge the two insertions into a single insertion that inserts all the characters starting at the first insertions position. Analogously, we could combine multiple subsequent deletions.
-
-
-Various articles [1] [2] explore more sophisticated, compounded operations such as `retain(n)` and `subsequence(n)`. However, these operations
-
+Ideally, we would like to **combine** operations. This is obvious in certain simple cases, like when two insertions occur back-to-back: we can merge the two insertions into a single insertion that inserts all the characters starting at the first insertions position. Analogously, we could combine multiple subsequent deletions.
 
 
 ### Operation Parentage
@@ -48,3 +45,4 @@ For simplicity, we've decided to have all OT performed on our server; after reso
 ### Resources
 [1] [Understanding and Applying Operational Transformation](http://www.codecommit.com/blog/java/understanding-and-applying-operational-transformation)
 [2] [Operational Transformation Operations](http://fitzgeraldnick.com/2011/04/05/operational-transformation-operations.html)
+[3] [Operational Transformation Explained](https://operational-transformation.github.io/what-is-ot.html)
