@@ -1,12 +1,3 @@
-## Challenges
-### A Bug!
-Issue [#5](https://github.com/Dabblr/Concurrent-Document-Editor/issues/5) presents an issue we've found with our initial use of Operational Transformation. Working ideas for solving this problem include:
-
-* Adapting OT to mitigate the undesirable behaviour
-  * Use Operation Composition to merge multiple discrete operations into one
-  * Change how the client sends the changes to the server
-* Using CRDTs instead
-
 ## Operations
 Let's look at how we are modelling our operations, which are discrete editions made to a sequence of characters (i.e. a document). We've started with a simple set of operations consisting only of `insert` and `delete` whose use is perhaps best illustrated with an example:
 
@@ -27,9 +18,12 @@ The sequence of changes that are then provided to the server could be:
 [ { delete "h" @ 0}, {insert "H" @ 0}, {delete "w" @ 6}, {insert "W" @ 6} ]
 ```
 Two main approaches for calculating the list of changes are:
-* ~Listen to user input via keyboard events~ -- this does not port well between platforms
+* ~Listen to user input via keyboard events~ Nope, this does not port well between platforms
 * Computing the **Levenshtein Distance**: minimum number of changes to change document A to document B
-  * The distance can be calculated by construction, so getting the actual editions can be done by tweaking that implementation
+  * The distance can be calculated by construction, so getting the actual editions can be done by tweaking that implementation [2]
+
+However, we've found an [issue](https://github.com/Dabblr/Concurrent-Document-Editor/issues/5) with our initial attempt at implementing Operational Transformation. Indeed, perhaps this problem can be addressed 
+with a more robust set of operations.
 
 ### Optimizations
 Ideally, we would like to **combine** operations. This is obvious in certain simple cases, like when two insertions occur back-to-back: we can merge the two insertions into a single insertion that inserts all the characters starting at the first insertions position. Analogously, we could combine multiple subsequent deletions.
