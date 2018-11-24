@@ -47,3 +47,4 @@ For simplicity, we've decided to have all OT performed on our server; after reso
 
 ### Resources
 [1] [Understanding and Applying Operational Transformation](http://www.codecommit.com/blog/java/understanding-and-applying-operational-transformation)
+[2] [Operational Transformation Operations](http://fitzgeraldnick.com/2011/04/05/operational-transformation-operations.html)
