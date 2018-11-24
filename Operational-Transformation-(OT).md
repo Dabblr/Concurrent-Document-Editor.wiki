@@ -7,6 +7,37 @@ Issue #5 presents an issue we've found with our initial use of Operational Trans
   * Change how the client sends the changes to the server
 * Using CRDTs instead
 
+## Operations
+Let's look at how we are modelling our operations, which are discrete editions made to a sequence of characters (i.e. a document). We've started with a simple set of operations consisting only of `insert` and `delete` whose use is perhaps best illustrated with an example:
+
+Suppose a client has edited a document from:
+```
+"hello world"
+^    ^    ^
+0    5    10
+```
+to:
+```
+"Hello World"
+^    ^    ^
+0    5    10
+```
+The sequence of changes that are then provided to the server could be:
+```
+[ { delete "h" @ 0}, {insert "H" @ 0}, {delete "w" @ 6}, {insert "W" @ 6} ]
+```
+However, it really depends on how the user did it themselves, and that's the *key point*: for the sake of simplicity, in the early stages of the project, we plan on sending **all edits** made by the user **in chronological order**.
+
+#### Optimizations
+As discussed above, redundant operations would be sent to the server too: for example, a user might make a typo only to delete it right away. This would still generate an insertion followed by a corresponding deletion, which we'd send to the server. Ideally, of course, we'd detect and remove these redundancies.
+
+In addition to removing unnecessary operations, we could **combine** operations. This is obvious in certain simple cases, like when two insertions occur back-to-back: we can merge the two insertions into a single insertion that inserts all the characters starting at the first insertions position. Analogously, we could combine multiple subsequent deletions.
+
+
+Various articles [1] [2] explore more sophisticated, compounded operations such as `retain(n)` and `subsequence(n)`. However, these operations
+
+
+
 ### Operation Parentage
 According to [1, Operation Parentage], Operation Parentage solves the core problem of divergence between server and client. It seems to me that a CRDT would achieve this by defining an operation (e.g. insertion or deletion) in relation to the ID of some other character. However, I'm not entirely sure.
 
