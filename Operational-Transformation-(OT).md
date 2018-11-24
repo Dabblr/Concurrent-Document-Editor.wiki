@@ -28,7 +28,7 @@ The sequence of changes that are then provided to the server could be:
 ```
 However, it really depends on how the user did it themselves, and that's the *key point*: for the sake of simplicity, in the early stages of the project, we plan on sending **all edits** made by the user **in chronological order**.
 
-#### Optimizations
+### Optimizations
 As discussed above, redundant operations would be sent to the server too: for example, a user might make a typo only to delete it right away. This would still generate an insertion followed by a corresponding deletion, which we'd send to the server. Ideally, of course, we'd detect and remove these redundancies.
 
 In addition to removing unnecessary operations, we could **combine** operations. This is obvious in certain simple cases, like when two insertions occur back-to-back: we can merge the two insertions into a single insertion that inserts all the characters starting at the first insertions position. Analogously, we could combine multiple subsequent deletions.
