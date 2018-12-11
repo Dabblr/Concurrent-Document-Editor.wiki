@@ -2,7 +2,7 @@ Welcome to the Concurrent-Document-Editor wiki! While our project is in developm
 
 Project Info
 * [Project Overview](https://github.com/Dabblr/Concurrent-Document-Editor/wiki/Project-Overview)
-* []()
+* [Server & Client Responsibilities](https://github.com/Dabblr/Concurrent-Document-Editor/wiki/Server-&-Client)
 
 Development
 * [Notes on Operational Transformation](https://github.com/Dabblr/Concurrent-Document-Editor/wiki/Operational-Transformation-(OT))
