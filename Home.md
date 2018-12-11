@@ -5,4 +5,5 @@ Project Info
 * []()
 
 Development
+* [Notes on Operational Transformation](https://github.com/Dabblr/Concurrent-Document-Editor/wiki/Libraries-and-Frameworks)
 * [Git Cheatsheet](https://github.com/Dabblr/Concurrent-Document-Editor/wiki/Git-Cheatsheet)
